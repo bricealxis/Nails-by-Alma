@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    background-color: #FFFFFF;
+    color: #1A0F14;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+@layer utilities {
+  .glass-nav-dark {
+    background: rgba(8, 5, 7, 0.84);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(250, 214, 228, 0.14);
+  }
+
+  .btn-petal {
+    background: linear-gradient(135deg, #FCE0EC 0%, #F7C2D8 100%);
+    color: #1A0F14;
+    box-shadow: 0 8px 24px -6px rgba(250, 214, 228, 0.5);
+    transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .btn-petal:hover {
+    background: linear-gradient(135deg, #FFEBF3 0%, #F4ABC7 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px -6px rgba(244, 171, 199, 0.65);
+  }
+
+  .btn-satin {
+    background: linear-gradient(135deg, #EE8FB5 0%, #E26D9C 100%);
+    color: #FFFFFF;
+    box-shadow: 0 10px 24px -6px rgba(226, 109, 156, 0.45);
+    transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .btn-satin:hover {
+    background: linear-gradient(135deg, #F29EC0 0%, #D85B8D 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px -6px rgba(216, 91, 141, 0.55);
+  }
+
+  .satin-banner-bg {
+    background:
+      radial-gradient(circle at 18% 50%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0) 52%),
+      radial-gradient(circle at 85% 30%, rgba(244, 171, 199, 0.55) 0%, transparent 55%),
+      linear-gradient(105deg, #FFF5F9 0%, #FDE4EE 48%, #FAD4E4 100%);
+  }
+
+  .rosegold-border {
+    border: 1px solid rgba(232, 180, 198, 0.45);
+  }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(244, 171, 199, 0.45);
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom subtle pink scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FFF9FB;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #F4ABC7;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #E26D9C;
+}
