@@ -29,7 +29,7 @@ function createInitialSeedBookings() {
         lastName: 'Martin',
         phone: '06 42 18 90 12',
         email: 'lea.martin@exemple.fr',
-        notes: 'Micro-French très fine sur base rose laiteux, forme amande courte.',
+        notes: 'Micro-French très fine sur base nude lacté, forme amande courte.',
       },
     },
     {
@@ -49,7 +49,7 @@ function createInitialSeedBookings() {
         lastName: 'Rousseau',
         phone: '07 81 55 34 09',
         email: 'manon.rousseau@exemple.fr',
-        notes: 'Teinte rose poudré ou nude pêche doux.',
+        notes: 'Teinte nude beige doux ou lait naturel.',
       },
     },
   ];

@@ -1,12 +1,9 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { Sparkles } from 'lucide-react';
+import { Check, Calendar } from 'lucide-react';
 import Header from './components/Header';
 import Hero from './components/Hero';
-import TrustStrip from './components/TrustStrip';
 import ServicesSection from './components/ServicesSection';
 import GallerySection from './components/GallerySection';
-import AboutSection from './components/AboutSection';
-import TestimonialsSection from './components/TestimonialsSection';
 import BookingSection from './components/BookingSection';
 import Footer from './components/Footer';
 import ProSpaceModal from './components/ProSpaceModal';
@@ -29,7 +26,7 @@ export default function App() {
 
   useEffect(() => {
     if (!toastMessage) return;
-    const timer = setTimeout(() => setToastMessage(''), 3200);
+    const timer = setTimeout(() => setToastMessage(''), 2800);
     return () => clearTimeout(timer);
   }, [toastMessage]);
 
@@ -55,10 +52,10 @@ export default function App() {
       const alreadySelected = selectedServiceIds.includes(serviceId);
       if (alreadySelected) {
         setSelectedServiceIds((prev) => prev.filter((id) => id !== serviceId));
-        setToastMessage(`« ${service?.name} » retiré de votre sélection`);
+        setToastMessage(`${service?.name} retiré`);
       } else {
         setSelectedServiceIds((prev) => [...prev, serviceId]);
-        setToastMessage(`« ${service?.name} » pré-sélectionné dans la réservation`);
+        setToastMessage(`${service?.name} ajouté`);
         scrollToBooking();
       }
     },
@@ -75,7 +72,7 @@ export default function App() {
       if (styleNote) {
         setPresetNotes(styleNote);
       }
-      setToastMessage('Inspiration ajoutée à votre réservation');
+      setToastMessage('Style ajouté à votre réservation');
       scrollToBooking();
     },
     [scrollToBooking]
@@ -103,7 +100,7 @@ export default function App() {
   const activeBookingsCount = bookings.filter((b) => b.status === 'confirmed').length;
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-ink">
+    <div className="min-h-screen flex flex-col bg-cream text-espresso">
       <Header
         selectedCount={selectedServiceIds.length}
         onBookClick={scrollToBooking}
@@ -112,8 +109,6 @@ export default function App() {
       <main className="flex-1">
         <Hero onBookClick={scrollToBooking} />
 
-        <TrustStrip />
-
         <ServicesSection
           selectedServiceIds={selectedServiceIds}
           onChooseService={handleChooseServiceFromCatalog}
@@ -121,10 +116,6 @@ export default function App() {
         />
 
         <GallerySection onBookWithStyle={handleBookWithStyle} />
-
-        <AboutSection />
-
-        <TestimonialsSection onBookClick={scrollToBooking} />
 
         <BookingSection
           selectedServiceIds={selectedServiceIds}
@@ -143,6 +134,44 @@ export default function App() {
         onOpenLegal={() => setLegalModalOpen(true)}
       />
 
+      {/* Discreet Mobile Fixed Bottom Action Bar */}
+      <nav
+        aria-label="Navigation rapide mobile"
+        className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-cream/95 backdrop-blur-md border-t border-hairline px-3 py-2"
+      >
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-1">
+            <a
+              href="#prestations"
+              className="inline-flex items-center justify-center min-h-[48px] px-3 rounded-[8px] text-xs font-medium text-espresso-muted active:bg-sand"
+            >
+              Tarifs
+            </a>
+            <a
+              href="#galerie"
+              className="inline-flex items-center justify-center min-h-[48px] px-3 rounded-[8px] text-xs font-medium text-espresso-muted active:bg-sand"
+            >
+              Galerie
+            </a>
+            <a
+              href="#infos"
+              className="inline-flex items-center justify-center min-h-[48px] px-3 rounded-[8px] text-xs font-medium text-espresso-muted active:bg-sand"
+            >
+              Infos
+            </a>
+          </div>
+
+          <button
+            type="button"
+            onClick={scrollToBooking}
+            className="inline-flex items-center justify-center gap-2 min-h-[48px] px-5 rounded-[10px] bg-sage-dark active:bg-sage-deep text-white text-sm font-medium shrink-0"
+          >
+            <Calendar className="w-4 h-4" />
+            <span>Réserver</span>
+          </button>
+        </div>
+      </nav>
+
       <ProSpaceModal
         isOpen={proModalOpen}
         onClose={() => setProModalOpen(false)}
@@ -160,12 +189,12 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-5 right-5 z-40 max-w-xs sm:max-w-sm bg-noir text-white border border-satin-200/30 px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-2.5 text-xs sm:text-sm font-medium animate-fade-in-up"
+          className="fixed bottom-20 md:bottom-5 right-4 left-4 sm:left-auto sm:max-w-sm z-40 bg-espresso text-cream border border-espresso px-4 py-3 rounded-[10px] flex items-center gap-2.5 text-xs sm:text-sm font-medium animate-fade-in-up"
         >
-          <span className="w-7 h-7 rounded-full bg-satin-200/20 text-satin-200 flex items-center justify-center shrink-0">
-            <Sparkles className="w-4 h-4" />
+          <span className="w-6 h-6 rounded-[6px] bg-sage-dark text-white flex items-center justify-center shrink-0">
+            <Check className="w-3.5 h-3.5" />
           </span>
-          <span>{toastMessage}</span>
+          <span className="truncate">{toastMessage}</span>
         </div>
       )}
     </div>
